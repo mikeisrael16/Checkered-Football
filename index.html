@@ -273,7 +273,7 @@ const RULES=[
  ['🥅 <b>Удар</b> — тапни угол ворот и выбери удар. Цифры на воротах — шанс гола.','🥅 <b>בעיטה</b> — הקש על פינה בשער ובחר סוג בעיטה. המספרים על השער — הסיכוי לגול.'],
  ['🛡 <b>Зона контроля</b> — если бежишь с мячом рядом с соперником, он может отобрать мяч. Оранжевые клетки — риск.','🛡 <b>אזור שליטה</b> — אם אתה רץ עם הכדור ליד יריב, הוא עלול לחטוף אותו. משבצות כתומות — סיכון.'],
  ['💨 <b>Обводка</b> — тапни соседнего соперника, чтобы пройти его с мячом. Не получилось — мяч потерян.','💨 <b>כדרור</b> — הקש על יריב צמוד כדי לעקוף אותו עם הכדור. לא הצליח — הכדור אבד.'],
- ['🦵 <b>Отбор</b> — обычный или подкат (шанс выше, но можно сфолить). Отобрал — бесплатное первое касание. Не отобрал — защитник «обыгран» на ход. 🛡 <b>Защита</b> — игрок рядом с соперником сторожит и пробует отобрать мяч, как только тот сделает ход.','🦵 <b>תיקול</b> — רגיל או גלישה (סיכוי גבוה יותר, אבל אפשר לעשות עבירה). הצלחת — נגיעה ראשונה בחינם. נכשלת — המגן «נעקף» לתור אחד. 🛡 <b>שמירה</b> — שחקן צמוד ליריב שומר עליו ומנסה לחטוף ברגע שהיריב יפעל עם הכדור.'],
+ ['🦵 <b>Отбор</b> — обычный или подкат (шанс выше, но можно сфолить). Отобрал — бесплатное первое касание. Не отобрал — защитник «обыгран» на ход. 🛡 <b>Защита</b> — любой полевой игрок может сторожить: если соперник с мячом сделает ход в соседней клетке, он попробует отобрать. Шанс зависит от позиции: защитник — выше всех, полузащитник — средний, вингер и нападающий — ниже. Против вратаря шанс ниже.','🦵 <b>תיקול</b> — רגיל או גלישה (סיכוי גבוה יותר, אבל אפשר לעשות עבירה). הצלחת — נגיעה ראשונה בחינם. נכשלת — המגן «נעקף» לתור אחד. 🛡 <b>שמירה</b> — כל שחקן שדה יכול לשמור: אם היריב עם הכדור יפעל במשבצת סמוכה, הוא ינסה לחטוף. הסיכוי תלוי בעמדה: מגן — הכי גבוה, קשר — בינוני, כנף וחלוץ — נמוך יותר. מול שוער הסיכוי נמוך יותר.'],
  ['🧤 <b>Вратарь</b> — «Выход» навстречу нападающему: может забрать мяч, но оставит ворота пустыми.','🧤 <b>שוער</b> — «יציאה» מול החלוץ: יכול לקחת את הכדור, אבל משאיר את השער ריק.'],
  ['🚩 <b>Стандарты</b> — штрафной (прямой удар, навес или розыгрыш), угловой (ближняя или дальняя штанга, короткий), пенальти, ауты.','🚩 <b>מצבים נייחים</b> — בעיטה חופשית (ישירה, הגבהה או מהלך), קרן (עמוד קרוב, עמוד רחוק או קצרה), פנדל, חוץ.'],
  ['⭐ <b>Звёзды</b> — спецумение раз за матч. 🌊 <b>Волна</b> — после гола или двух отборов подряд команда 2 хода играет сильнее.','⭐ <b>כוכבים</b> — יכולת מיוחדת פעם אחת במשחק. 🌊 <b>גל</b> — אחרי גול או שתי חטיפות ברצף הקבוצה חזקה יותר למשך 2 תורות.'],
@@ -329,7 +329,7 @@ Object.assign(D,{
  playoff:['Плей-офф','שלב הנוקאאוט'],tbd:['?','?'],backMenu:['В меню','לתפריט'],toTour:['К турниру','לטורניר'],
  next:['Далее ▶','הבא ◀'],exit:['Выйти','יציאה'],step:['Шаг {0}/{1}','שלב {0}/{1}'],
  guardBtn:['🛡 Защита','🛡 שמירה'],guardSet:['Стережёт!','שומר!'],guardOk:['Отбор на реакции!','חטיפה בתגובה!'],guardMiss:['Не успел','לא הספיק'],
- hintGuard:[' · 🛡 «Защита» — отберёт мяч, когда соперник с мячом сделает ход',' · 🛡 «שמירה» — ינסה לחטוף כשהיריב עם הכדור יפעל'],
+ hintGuard:[' · 🛡 «Защита» — попробует отобрать, если соперник с мячом сделает ход рядом',' · 🛡 «שמירה» — ינסה לחטוף אם היריב עם הכדור יפעל לידו'],
  cel_plane:['Самолётик ✈️','מטוס ✈️'],cel_slide:['Скольжение на коленях','החלקה על הברכיים'],cel_flip:['Сальто!','סלטה!'],cel_spin:['Прыжок с разворотом!','קפיצה עם סיבוב!'],
  cel_baby:['Укачивает малыша 👶','מנדנד תינוק 👶'],cel_shh:['Тсс… 🤫','שששש… 🤫'],cel_corner:['Танец у углового флага 💃','ריקוד ליד דגל הקרן 💃'],cel_heart:['Сердце фанатам ❤️','לב לאוהדים ❤️'],cel_cross:['Поза статуи 😎','פוזת פסל 😎'],
  savedOk:['Прогресс сохранён','ההתקדמות נשמרה'],
@@ -942,10 +942,12 @@ async function doSub(tm,outP,inP){const T_=S.T[tm],i=T_.field.indexOf(outP);T_.f
 async function injure(p){if(p.inj)return;p.inj=1;addRt(p,-.2);S.injuries=S.injuries||[];const serious=Math.random()<.4;if(serious)S.injuries.push({cid:p.cid,num:p.num});
  sfx.fail();banner(T('injuryB',p.num,pname(p)),BAD);addText('🩹',p.x,p.y-.9,BAD);say('injury',null,2);await sleep(600);}
 /* defender "guard" (overwatch): reacts when the adjacent ball carrier acts */
-const guardTargets=p=>S.players.some(o=>o.team!==p.team&&!o.gk&&!down(o)&&cheb(o,p)<=1);
+const guardTargets=p=>!p.gk;
+const GPOS={DEF:.12,MID:.02,WING:-.04,FWD:-.1};
+function guardChance(g,car){const dri=car?(car.gk?Math.max(6,eff(car,'dri')):eff(car,'dri')):6;return clamp(.4+(eff(g,'tac')-dri)*.04+(GPOS[slotPos(g)]||0)-(car&&car.evade>0?.2:0)-(car&&car.gk?.15:0),.1,car&&car.gk?.45:.75);}
 async function doGuard(p){p.acted=true;p.guard=2;spend(p,2);sfx.step();addText('🛡 '+T('guardSet'),p.x,p.y-.85,S.T[p.team].col);return {};}
 async function guardReact(car){if(!car||S.train||S.ball.owner!==car)return false;const gs=S.players.filter(g=>g.team!==car.team&&g.guard>0&&!down(g)&&!(g.beaten>0)&&cheb(g,car)<=1);if(!gs.length)return false;
- const g=gs.reduce((a,b)=>eff(b,'tac')>eff(a,'tac')?b:a);g.guard=0;const pr=clamp(.42+(eff(g,'tac')-eff(car,'dri'))*.04+(slotPos(g)==='DEF'?.06:0)-(car.evade>0?.2:0),.12,.75);
+ const g=gs.reduce((a,b)=>eff(b,'tac')>eff(a,'tac')?b:a);g.guard=0;const pr=guardChance(g,car);
  addText('🛡',g.x,g.y-.95,S.T[g.team].col);const x0=g.x,y0=g.y;await tweenTo(g,x0+(car.x-x0)*.4,y0+(car.y-y0)*.4,150);await tweenTo(g,x0,y0,150);
  if(Math.random()<pr){winBall(g,car);car.beaten=1;sfx.kick();crowdSwell(.1,1.4);addText(T('guardOk'),g.x,g.y-.75,S.T[g.team].col);say('win',g.team);await sleep(350);return true;}
  sfx.fail();addText(T('guardMiss'),g.x,g.y-.75,BAD);await sleep(250);return false;}
@@ -1298,7 +1300,7 @@ function hud(){const sel=S.sel,ab=armedFor(sel),me=S.T[0];let hint;
  else if(!sel)hint=(S.ball.owner?(S.ball.owner.team===0?T('hintMine'):T('hintOpp')):T('hintLoose'))+T('hintLong');
  else if(ab)hint=T('abh_'+ab);
  else if(S.ball.owner===sel)hint=T('hintCarrier',sel.num)+(bestShot(sel)?T('hintShot'):'')+T('hintZoc');
- else hint=T('hintPlayer',sel.num,pname(sel))+(tackleOpts(sel).length?T('hintTackle'):'')+(!S.train&&guardTargets(sel)?T('hintGuard'):'');
+ else hint=T('hintPlayer',sel.num,pname(sel))+(tackleOpts(sel).length?T('hintTackle'):'')+(!S.train&&guardTargets(sel)&&!(sel.guard>0)?T('hintGuard'):'');
  const tac=T('tc_'+me.tactic)+(me.counter?' ⚡':'')+(me.wave>0?T('waveTag'):'');
  const cur=S.turns[S.team]+1,n=S.half?cur-S.h1+8:cur,lim=S.half?16:8,disp=n>lim?lim+'+'+(n-lim):n;
  const turn=S.train?T('step',S.train.step+1,TRAIN.length):`${(T('w_'+S.weather)||'').split(' ')[0]} ${T('turn',disp,16)} · ${S.team===0?T('mineS'):T('oppS')} · ${tac}`;
@@ -1311,6 +1313,7 @@ function hud(){const sel=S.sel,ab=armedFor(sel),me=S.T[0];let hint;
  acts.style.setProperty('--c',S.T[S.team].col);[...acts.children].forEach((d,i)=>d.className=i<S.actions?'on':'');
  $('endBtn').disabled=S.team!==0||S.busy||S.over;$('teamBtn').disabled=S.team!==0||S.busy||S.over;
  $('clrBtn').classList.toggle('hidden',!showClr);$('guardBtn').classList.toggle('hidden',!showGuard);
+ if(showGuard){const car=S.ball.owner&&S.ball.owner.team!==0?S.ball.owner:null,gt=T('guardBtn')+' '+Math.round(guardChance(sel,car)*100)+'%';if($('guardBtn').textContent!==gt)$('guardBtn').textContent=gt;}
  const b=$('abBtn');b.classList.toggle('hidden',!showAb);if(showAb){b.textContent=(ab?'✕ ':'★ ')+T('ab_'+sel.ab);b.classList.toggle('armed',!!ab);}}
 function frame(now){requestAnimationFrame(frame);if(!S||!W)return;
  for(const p of S.players)if(p.anim){const a=p.anim,k=Math.min(1,(now-a.t0)/a.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
