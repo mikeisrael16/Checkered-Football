@@ -83,7 +83,7 @@ h2{font-size:40px;margin:0 0 6px;transform:rotate(-2deg)}
 #errOv .card{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:12px;box-shadow:6px 6px 0 var(--ink)}
 #errNote{width:100%;box-sizing:border-box;font:15px system-ui,sans-serif;border:2px solid #1b1b1f;border-radius:8px;padding:6px;margin:8px 0}
 #errBody{text-align:left;font:11px/1.35 monospace;background:#f4f1e8;border:1px solid #ccc;border-radius:8px;padding:8px;max-height:30vh;overflow:auto;white-space:pre-wrap;word-break:break-word;direction:ltr}
-.mfoot{position:absolute;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));text-align:center;font:13px system-ui,sans-serif;color:#555;z-index:3}.mfoot a{color:#333;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:8px;text-decoration:none;border:1px solid #bbb}
+.mfoot{position:absolute;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));text-align:center;font:11px system-ui,sans-serif;white-space:nowrap;color:#555;z-index:3}.mfoot a{color:#333;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:8px;text-decoration:none;border:1px solid #bbb}
 .lang{flex:1;font-family:'Varela Round',Arial,sans-serif;font-size:clamp(13px,3.6vw,17px);font-weight:700;padding:5px 2px;background:#fff;border:2px solid var(--ink);border-radius:15px 225px 15px 255px/255px 15px 225px 15px;cursor:pointer;color:var(--ink)}
 .lang.on{background:var(--ink);color:#fff}
 .studio{font-size:clamp(14px,3.8vw,18px);opacity:.75}
@@ -1736,7 +1736,7 @@ function startMatch(cfgOverride){const cfg=cfgOverride||SETUP.cfg,T_=SETUP.T;kit
  [0,1].forEach(i=>{const box=$('t'+i);box.innerHTML='';const f=document.createElement('canvas');flagCanvas(f,T_[i].cid,22);const n=document.createElement('span');n.textContent=LANG==='he'?tname(i):tname(i).toUpperCase();n.style.color=T_[i].col;i?box.append(n,f):box.append(f,n);});
  show(null);resize();ac();crowdStop();crowdStart();preloadClips();hudKey='';$('train').classList.add('hidden');$('comm').textContent='';
  if(S.train){trainSetup();return;}
- whistle(.5);S.busy=false;banner(T('yourTurn'),T_[0].col);setTimeout(()=>say('kick',0,3,1),400);setTimeout(()=>say('w_'+weather,null,2),4200);setTimeout(()=>chantFor(0,.45),2500);}
+ whistle(.5);S.busy=false;banner(S.hot?T('turnOf',1,tname(0)):T('yourTurn'),T_[0].col);setTimeout(()=>say('kick',0,3,1),400);setTimeout(()=>say('w_'+weather,null,2),4200);setTimeout(()=>chantFor(0,.45),2500);}
 function renderSetupExtra(){const cfg=SETUP.cfg,box=$('setupWeather');
  if(cfg.mode==='wc'){box.innerHTML=`<div class="lbl">${T('weather')}</div><div class="tdesc">${T('w_'+cfg.weather)} — ${T('wd_'+cfg.weather)}</div>`;return;}
  box.innerHTML=`<div class="lbl">${T('weather')}</div><div class="chips">`+['random',...WEATHERK].map(w=>`<button class="chip ${cfg.weather===w?'on':''}" data-w="${w}">${T('w_'+w)}</button>`).join('')+'</div>'+
