@@ -6,6 +6,9 @@ on:
     paths: ['index.html', 'android-app/**', '.github/workflows/android-test-build.yml']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -56,7 +59,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
-          if [ -n "$UPLOAD_KEYSTORE" ]; then ./gradlew --no-daemon bundleRelease; fi
+          ./gradlew --no-daemon bundleRelease
 
       - uses: actions/upload-artifact@v4
         with:
@@ -64,7 +67,16 @@ jobs:
           path: android-app/android/app/build/outputs/apk/debug/*.apk
 
       - uses: actions/upload-artifact@v4
-        if: env.UPLOAD_KEYSTORE != ''
         with:
           name: checkered-football-release-aab
           path: android-app/android/app/build/outputs/bundle/release/*.aab
+
+      - name: Publish build to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="android-build-${{ github.run_number }}"
+          cp android-app/android/app/build/outputs/bundle/release/app-release.aab "checkered-football-${{ github.run_number }}.aab"
+          cp android-app/android/app/build/outputs/apk/debug/app-debug.apk "checkered-football-test-${{ github.run_number }}.apk"
+          gh release create "$T" "checkered-football-${{ github.run_number }}.aab" "checkered-football-test-${{ github.run_number }}.apk" \
+            --prerelease --title "Android test build ${{ github.run_number }} (test ads)" --notes "AAB for Google Play closed testing + APK for direct install. Test ads."
