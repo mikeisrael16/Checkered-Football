@@ -1,0 +1,12 @@
+{
+  "name": "checkered-football-android",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "sync": "node prepare-www.js && npx cap sync android" },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor-community/admob": "9.1.2"
+  },
+  "devDependencies": { "@capacitor/cli": "9.2.1" }
+}

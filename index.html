@@ -1781,12 +1781,12 @@ if(document.fonts)document.fonts.ready.then(buildBG);
 const AD_TEST_ID='ca-app-pub-3940256099942544/1033173712';
 function showAd(){return new Promise(res=>{if(!S||S.train){res();return;}LOG('ad');
  try{const am=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob;
-  if(am){am.prepareInterstitial({adId:AD_TEST_ID,isTesting:true}).then(()=>am.showInterstitial()).then(()=>res(),()=>res());return;}}catch(e){}
+  if(am){(window._amInit||(window._amInit=am.initialize({initializeForTesting:true}).catch(()=>{}))).then(()=>am.prepareInterstitial({adId:AD_TEST_ID,isTesting:true})).then(()=>am.showInterstitial()).then(()=>res(),()=>res());return;}}catch(e){}
  const ov=$('adOv'),btn=$('adClose');let n=5;ov.classList.remove('hidden');btn.disabled=true;btn.textContent=T('adWait',n);
  const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);btn.disabled=false;btn.textContent=T('adClose');}else btn.textContent=T('adWait',n);},1000);
  btn.onclick=()=>{if(btn.disabled)return;ov.classList.add('hidden');res();};});}
 /* ---------- error reports ---------- */
-const VERSION='1.0.0-beta.1 (v12)';const _log=[];
+const VERSION='1.0.0-beta.2 (v12)';const _log=[];
 function LOG(m){_log.push(new Date().toISOString().slice(11,19)+' '+m);if(_log.length>60)_log.shift();}
 function gameState(){try{if(!S)return 'no match';return `mode=${S.mode||(S.hot?'hot':'?')} teams=${S.T[0].cid}-${S.T[1].cid} score=${S.score.join(':')} turn=${S.turns.join('/')} team=${S.team} busy=${S.busy} actions=${S.actions} weather=${S.weather} ball=${S.ball.owner?S.ball.owner.cid+'#'+S.ball.owner.num:'loose'}`;}catch(e){return 'state error: '+e.message;}}
 function buildReport(err){const nav=navigator;return ['=== Checkered Football · bug report ===',`version: ${VERSION}`,`time: ${new Date().toString()}`,`lang: ${LANG}`,

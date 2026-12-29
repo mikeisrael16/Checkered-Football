@@ -1,0 +1,6 @@
+{
+  "appId": "com.mikhailgamestudio.checkeredfootball",
+  "appName": "Checkered Football",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f4f8f7" }
+}
