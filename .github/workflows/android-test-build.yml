@@ -21,10 +21,14 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install SDK platform 37
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" || sdkmanager "platforms;android-37"
+      - name: Android SDK (preinstalled on runner) + platform 37
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK=$SDK"; ls "$SDK" || true
+          SM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager | sort | tail -1)
+          yes | "$SM" --licenses > /dev/null || true
+          "$SM" "platforms;android-37" || echo "::warning::platform 37 not installed here, Gradle will try to fetch it"
+          echo "sdk.dir=$SDK" > android-app/android/local.properties
 
       - name: Copy game into the app and sync Capacitor
         working-directory: android-app
